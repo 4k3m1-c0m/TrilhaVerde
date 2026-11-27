@@ -57,7 +57,7 @@ jobs:
 
       - name: Adicionar permissões de GPS
         run: |
-          python3 - <<'PY'
+          python3 -c '
           from pathlib import Path
 
           manifest = Path("android/app/src/main/AndroidManifest.xml")
@@ -69,7 +69,7 @@ jobs:
           ]
 
           for permissao in permissoes:
-              tag = f'<uses-permission android:name="{permissao}" />'
+              tag = f"<uses-permission android:name=\"{permissao}\" />"
               if permissao not in conteudo:
                   conteudo = conteudo.replace(
                       "<application",
@@ -79,7 +79,7 @@ jobs:
 
           manifest.write_text(conteudo, encoding="utf-8")
           print("Permissões de GPS adicionadas com sucesso!")
-          PY  
+          '
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
