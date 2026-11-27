@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.trilhaverde.guia",
+  "appName": "TrilhaVerde Guia",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
