@@ -55,6 +55,32 @@ jobs:
       - name: Criar projeto Android
         run: npx cap add android
 
+      - name: Adicionar permissões de GPS
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          conteudo = manifest.read_text(encoding="utf-8")
+
+          permissoes = [
+              "android.permission.ACCESS_FINE_LOCATION",
+              "android.permission.ACCESS_COARSE_LOCATION"
+          ]
+
+          for permissao in permissoes:
+              tag = f'<uses-permission android:name="{permissao}" />'
+              if permissao not in conteudo:
+                  conteudo = conteudo.replace(
+                      "<application",
+                      f"    {tag}\n    <application",
+                      1
+                  )
+
+          manifest.write_text(conteudo, encoding="utf-8")
+          print("Permissões de GPS adicionadas com sucesso!")
+          PY  
+
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
